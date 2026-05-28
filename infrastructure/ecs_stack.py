@@ -118,6 +118,8 @@ class MentalHealthStack(Stack):
                 "AIRFLOW__CORE__DAGS_FOLDER": "/opt/airflow/dags",
                 "AIRFLOW__DATABASE__SQL_ALCHEMY_CONN": "sqlite:////tmp/airflow.db",
                 "AIRFLOW__CORE__EXECUTOR": "SequentialExecutor",
+                # Pipeline version
+                "PIPELINE_VERSION": "2",
                 # Snowflake
                 "SNOWFLAKE_USER": os.getenv("SNOWFLAKE_USER"),
                 "SNOWFLAKE_ACCOUNT": os.getenv("SNOWFLAKE_ACCOUNT"),
