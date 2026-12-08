@@ -23,6 +23,15 @@ def get_weekly_insights_prompt(
     static_context = get_static_context()
     crisis_indicators = get_crisis_indicators()
     common_concerns = get_common_concerns()
+
+    # Coverage ratio is None when forecasted news volume is 0
+    coverage_ratio = forecast_summary['coverage_ratio']
+    if coverage_ratio is None:
+        coverage_ratio_text = "N/A (forecasted news volume is 0)"
+        coverage_interpretation = "No forecasted news coverage to compare against"
+    else:
+        coverage_ratio_text = f"{coverage_ratio:.1f}x"
+        coverage_interpretation = "Community discussions far exceed media coverage" if coverage_ratio > 1 else "Media coverage exceeds community discussions"
     
     prompt = f"""You are a mental health data analyst providing insights on community mental health trends. Analyze the following data from the week of {week_start} to {week_end}.
 
@@ -64,8 +73,8 @@ Predictions for the next 13 weeks based on time-series forecasting models:
 - Change: {forecast_summary['news_sentiment_change']:+.1f}%
 
 **Coverage Gap Analysis:**
-- Reddit/News Ratio: {forecast_summary['coverage_ratio']:.1f}x
-- Interpretation: {"Community discussions far exceed media coverage" if forecast_summary['coverage_ratio'] > 1 else "Media coverage exceeds community discussions"}
+- Reddit/News Ratio: {coverage_ratio_text}
+- Interpretation: {coverage_interpretation}
 </forecast_trends>
 
 </data_sources>

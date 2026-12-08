@@ -162,8 +162,8 @@ def extract_forecast_summary(forecasts_json):
     news_vol_trend = get_trend(news_vol_change)
     news_sent_trend = "improving" if news_sent_change > 5 else ("declining" if news_sent_change < -5 else "stable")
     
-    # Coverage ratio
-    coverage_ratio = reddit_vol_avg / news_vol_avg if news_vol_avg > 0 else float('inf')
+    # Coverage ratio (None when there is no forecasted news volume to compare against)
+    coverage_ratio = reddit_vol_avg / news_vol_avg if news_vol_avg > 0 else None
     
     return {
         'reddit_volume_avg': reddit_vol_avg,

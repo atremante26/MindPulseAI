@@ -122,7 +122,8 @@ def train():
     
     logger.info(f"  Reddit volume trend: {forecast_summary['reddit_volume_trend']} ({forecast_summary['reddit_volume_change']:+.1f}%)")
     logger.info(f"  Reddit sentiment trend: {forecast_summary['reddit_sentiment_trend']} ({forecast_summary['reddit_sentiment_change']:+.1f}%)")
-    logger.info(f"  Coverage ratio: {forecast_summary['coverage_ratio']:.1f}x")
+    coverage_ratio = forecast_summary['coverage_ratio']
+    logger.info(f"  Coverage ratio: {f'{coverage_ratio:.1f}x' if coverage_ratio is not None else 'N/A'}")
     
     # Determine week range
     week_end = pd.to_datetime(reddit_df['DATE'].max())
