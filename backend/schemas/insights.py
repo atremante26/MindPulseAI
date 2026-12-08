@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 class WeeklyInsightsSections(BaseModel):
     key_themes: str
@@ -28,7 +28,7 @@ class WeeklyForecastSummary(BaseModel):
     news_sentiment_avg: float
     news_sentiment_trend: str
     news_sentiment_change: float
-    coverage_ratio: float
+    coverage_ratio: Optional[float]  # None when forecasted news volume is 0
 
 class WeeklyDataSummary(BaseModel):
     reddit_posts_sampled: int

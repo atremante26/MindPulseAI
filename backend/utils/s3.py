@@ -3,6 +3,7 @@ import os
 import boto3
 import logging
 from dotenv import load_dotenv
+from .sanitize import sanitize_floats
 load_dotenv()
 
 # Configure logging
@@ -20,11 +21,11 @@ def get_s3_client():
 S3_BUCKET = "mental-health-project-pipeline"
 
 def load_from_s3(key: str) -> dict:
-    """Load and parse a JSON file from S3."""
+    """Load and parse a JSON file from S3. NaN/inf values become None."""
     try:
         s3 = get_s3_client()
         file = s3.get_object(Bucket=S3_BUCKET, Key=key)
-        return json.loads(file["Body"].read().decode("utf-8"))
+        return sanitize_floats(json.loads(file["Body"].read().decode("utf-8")))
     except Exception as e:
         logger.error(f"Error loading {key} from S3: {e}", exc_info=True)
         raise FileNotFoundError(f"{key} not found in S3 bucket: {S3_BUCKET}") from e

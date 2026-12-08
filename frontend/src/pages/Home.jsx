@@ -104,7 +104,7 @@ export default function Home() {
         },
         {
             label: "Coverage Ratio",
-            value: insights.data_summary.forecast_summary.coverage_ratio.toFixed(2),
+            value: insights.data_summary.forecast_summary.coverage_ratio?.toFixed(2) ?? 'N/A',
             trend: insights.data_summary.forecast_summary.news_volume_trend,
             source: "News"
         }
